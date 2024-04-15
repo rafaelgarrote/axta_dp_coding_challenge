@@ -30,6 +30,7 @@ Notes:
 * Each deal has a single fixed price but the price has been given for each period row to support reporting
 
 The location reference data is given in the `locations` table (`location_data.parquet` file) and the schema is:
+
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | LocationId | integer | Primary key for the location |
