@@ -77,6 +77,7 @@ Notes:
 * `TotalVolume` is the sum of all volumes that fall in the Book/Location/Month/Peak or OffPeak window. The sign of the volume must be adjusted based upon the Buy/Sell flag as described above.
 * A trades value is defined as the sum of price * volume for each period of the trade. The resulting cash flow should be sign adjusted as defined above.
 * Cost is the trade value if market prices are used. The difference between the value of a trade using the trades price and the market price determines the PnL.
+* Periods that fall outside of the calendar year 2025 in the Europe/Zurich time zone should be discarded
 
 Example data:
 Using the following pseudo trade volume data:
