@@ -51,9 +51,9 @@ for calendar year 2025. Prices are given per month for peak and off peak periods
 
 Notes:
 * The time zone for the prices is Europe/Zurich (CET) and therefore data must be converted to this time zone to join
-* Off peak prices apply to all one hour periods from 20:00 (8pm) until 08:00 (8am) then following day (Europe/Zurich time zone)
+* Off peak prices apply to all one hour periods from 20:00 (8pm) until 08:00 (8am) the following day (Europe/Zurich time zone)
 * Peak prices apply to all one hour periods from 08:00 (8am) until 20:00 (8pm) (Europe/Zurich time zone)
-* The end times for the peak/off peak windows are exclusive. I.e a one hour period beginning at 08:00 is in the peak window not off peak.
+* The end times for the peak/off peak windows are exclusive. I.e the one hour period beginning at 08:00 is in the peak window, not the off peak.
 
 ### Report Requirements
 A separate CSV file for each book should be generated. The CSV file should contain records with the following structure:
