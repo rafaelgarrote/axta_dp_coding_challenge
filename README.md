@@ -57,6 +57,7 @@ Notes:
 
 ### Report Requirements
 A separate CSV file for each book should be generated. The CSV file should contain records with the following structure:
+
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | Month | date | The first date of the month in ISO format `YYYY-MM-DD` |
