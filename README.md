@@ -20,7 +20,7 @@ The trade volume data is given in the `volumes` table (`power_volume_data.parque
 | Book | text | The trading book that holds the trade |
 | LocationId | int | The ID of the physical location of the trade. Joins to location table |
 | Volume | decimal | The power volume (MWh) for the period. Always positive but the direction is determined by the Buy/Sell flag |
-| Price | decimal | The fixed price for the trade |
+| Price | decimal | The fixed price for the trade in Euro/MWh |
 
 Notes:
 * A single trade will have multiple rows as it will span one or more days
@@ -46,8 +46,8 @@ for calendar year 2025. Prices are given per month for peak and off peak periods
 | Column | Type | Description |
 | ------ | ---- | ----------- |
 | Month | date | The first date of the month the prices are applicable for in ISO format `YYYY-MM-DD` |
-| OffPeakPrice | decimal | The off peak periods price |
-| PeakPrice | decimal | The peak periods price |
+| OffPeakPrice | decimal | The off peak periods price in Euro/MWh |
+| PeakPrice | decimal | The peak periods price in Euro/MWh |
 
 Notes:
 * The time zone for the prices is Europe/Zurich (CET) and therefore data must be converted to this time zone to join
@@ -63,18 +63,40 @@ A separate CSV file for each book should be generated. The CSV file should conta
 | Month | date | The first date of the month in ISO format `YYYY-MM-DD` |
 | LocationName | text | The name of the location (taken from locations table above) |
 | PeakOffPeak | text | Peak/Off Peak flag. `Peak` or `OffPeak` |
-| TotalVolume | decimal | The sum of volume (considering Buy/Sell sign adjustment) for all periods in the Month/Peak/Off Peak band |
-| TotalTradeValue | decimal | The sum of the values (see below for definitin) for all trades in the applicable periods |
-| ForecastCost | decimal | The forecasted cost of the trades given the forecasted prices |
-| ForecastPnL | decimal | The expected PnL (TotalTradeValue - ForecastCost) |
+| TotalVolume | decimal | The sum of volume (MWh) (considering Buy/Sell sign adjustment) for all periods in the Month/Peak/Off Peak band |
+| TotalTradeValue | decimal | The sum of the values (Euro) (see below for definition) for all trades in the applicable periods |
+| ForecastCost | decimal | The forecasted cost (Euro) of the trades given the forecasted prices |
+| ForecastPnL | decimal | The expected PnL (TotalTradeValue - ForecastCost) (Euro) |
 
 Notes:
 * Output file name should indicate the Book that it relates to and the time that the report was run
+* All data should be aggregated so that there is a single row for each Month, Location Name, Peak/Off Peak combination.
 * As with the price forecast data, the Month date is required to be in Europe/Zurich time zone
 * The peak/off peak definition is the same as for the price forecast file
 * `TotalVolume` is the sum of all volumes that fall in the Book/Location/Month/Peak or OffPeak window. The sign of the volume must be adjusted based upon the Buy/Sell flag as described above.
 * A trades value is defined as the sum of price * volume for each period of the trade. The resulting cash flow should be sign adjusted as defined above.
 * Cost is the trade value if market prices are used. The difference between the value of a trade using the trades price and the market price determines the PnL.
+
+Example data:
+Using the following pseudo trade volume data:
+| BuySell | Date | Period | Book | Location | Volume | Price |
+| ------  | ---- | ------ | ---- | -------- | ------ | ----- |
+| Sell    | 2025-01-01 | 1 | Spec | Spain | 100 | 50 |
+| Sell    | 2025-01-01 | 2 | Spec | Spain | 110 | 50 |
+
+And price forecast data:
+| Month | OffPeakPrice | PeakPrice |
+| ----- | ------------ | --------- |
+| 2025-01-01 | 40 | 60 |
+
+The times for the two period in Europe/Zurich (CET) are 2025-01-01 00:00 and 2025-01-01 01:00. Both these times fall within the Off Peak band.
+As this is a Sell trade, the total trade volume is **-100 + -110 = -210 MWh**. The trade value is **(100 * 50) + (110 * 50) = 10,500 Euro**.
+The forecast cost using the forecast price is **210 * 40 = 8,400 Euro**. This gives a forecast PnL of **10,500 - 8,400 = 2,100 Euro**.
+
+This should result in an output row in the Spec book CSV file:
+| Month | LocationName | PeakOffPeak | TotalVolume | TotalTradeValue | ForecastCost | ForecastPnL |
+| ----- | ------------ | ----------- | ----------- | --------------- | ------------ | ----------- |
+| 2025-01-01 | Spain | OffPeak | -210 | 10500 | 8400 | 2100 |
 
 ### Additional Requirements
 * While this challenge can potentially be implemented using many different approaches, we require it to be implemented using python. But feel free to bring other ideas to the subsequent interview.
