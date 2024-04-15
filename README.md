@@ -69,6 +69,7 @@ A separate CSV file for each book should be generated. The CSV file should conta
 | ForecastPnL | decimal | The expected PnL (TotalTradeValue - ForecastCost) |
 
 Notes:
+* Output file name should indicate the Book that it relates to and the time that the report was run
 * As with the price forecast data, the Month date is required to be in Europe/Zurich time zone
 * The peak/off peak definition is the same as for the price forecast file
 * `TotalVolume` is the sum of all volumes that fall in the Book/Location/Month/Peak or OffPeak window. The sign of the volume must be adjusted based upon the Buy/Sell flag as described above.
