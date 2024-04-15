@@ -80,12 +80,14 @@ Notes:
 
 Example data:
 Using the following pseudo trade volume data:
+
 | BuySell | Date | Period | Book | Location | Volume | Price |
 | ------  | ---- | ------ | ---- | -------- | ------ | ----- |
 | Sell    | 2025-01-01 | 1 | Spec | Spain | 100 | 50 |
 | Sell    | 2025-01-01 | 2 | Spec | Spain | 110 | 50 |
 
 And price forecast data:
+
 | Month | OffPeakPrice | PeakPrice |
 | ----- | ------------ | --------- |
 | 2025-01-01 | 40 | 60 |
@@ -95,6 +97,7 @@ As this is a Sell trade, the total trade volume is **-100 + -110 = -210 MWh**. T
 The forecast cost using the forecast price is **210 * 40 = 8,400 Euro**. This gives a forecast PnL of **10,500 - 8,400 = 2,100 Euro**.
 
 This should result in an output row in the Spec book CSV file:
+
 | Month | LocationName | PeakOffPeak | TotalVolume | TotalTradeValue | ForecastCost | ForecastPnL |
 | ----- | ------------ | ----------- | ----------- | --------------- | ------------ | ----------- |
 | 2025-01-01 | Spain | OffPeak | -210 | 10500 | 8400 | 2100 |
