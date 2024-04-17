@@ -104,6 +104,8 @@ This should result in an output row in the Spec book CSV file:
 | 2025-01-01 | Spain | OffPeak | -210 | 10500 | 8400 | 2100 |
 
 ### Additional Requirements
-* While this challenge can potentially be implemented using many different approaches, we require it to be implemented using python. But feel free to bring other ideas to the subsequent interview.
+* While this challenge can potentially be implemented using many different approaches, we require it to be implemented using python. 
+It is allowable to push a `SELECT` query down to DuckDB/Parquet with joins and aggregations, but don't build a data pipeline (There should be no `INSERT`s). 
+But feel free to bring other implementation ideas to the subsequent interview.
 * The code for you solution should be submitted along with the generated report files. Please submit in an accesible source code repository (Github/Bitbucket for example) or as cloud based file share (OneDrive/Google Drive for example).
 * Your solution should show how you would approach this requirement in an enterprise environment but does not need to be "production" ready.
